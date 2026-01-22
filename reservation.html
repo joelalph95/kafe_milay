@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Réserver une table - Café Milay</title>
+
+  <!-- Bootstrap 5.3 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel="stylesheet" href="css/reservation.css">
+
+</head>
+<body class="d-flex flex-column">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="logo navbar-brand mb-0" href="index.html">
+        <i></i>Café Milay
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+          <li class="nav-item"><a class="nav-link active" href="reservation.html">Réservation</a></li>
+          <li class="nav-item"><a class="nav-link" href="jeu.html">Jeu Bonus</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- En-tête Hero -->
+  <section class="reservation-hero">
+    <div class="container">
+      <h1>Réservez votre table</h1>
+      <p>Garantissez votre place dans notre espace chaleureux pour un moment inoubliable de détente et de gourmandise</p>
+    </div>
+  </section>
+
+  <!-- Formulaire de réservation -->
+  <main class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10 col-xl-8">
+        <div class="form-container">
+          <!-- Instructions -->
+          <div class="info-box">
+            <h5><i class="fas fa-info-circle me-2"></i>Informations importantes</h5>
+            <p class="mb-0">Tous les champs marqués d'un astérisque (*) sont obligatoires. Vous recevrez une confirmation par email dans les 30 minutes suivant votre réservation.</p>
+          </div>
+          
+          <form id="reservationForm" novalidate>
+            <!-- Section 1: Informations personnelles -->
+            <div class="form-section">
+              <h3 class="form-section-title">
+                <i class="fas fa-user"></i>
+                Vos informations
+              </h3>
+              
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="nom" class="form-label required-label">Nom</label>
+                  <input type="text" class="form-control" id="nom" placeholder="Votre nom de famille">
+                  <div class="error-message" id="nomError">Veuillez entrer votre nom (minimum 2 caractères)</div>
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                  <label for="prenom" class="form-label required-label">Prénom</label>
+                  <input type="text" class="form-control" id="prenom" placeholder="Votre prénom">
+                  <div class="error-message" id="prenomError">Veuillez entrer votre prénom (minimum 2 caractères)</div>
+                </div>
+              </div>
+              
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="email" class="form-label required-label">Adresse email</label>
+                  <input type="email" class="form-control" id="email" placeholder="exemple@email.com">
+                  <div class="error-message" id="emailError">Veuillez entrer une adresse email valide</div>
+                  <div class="success-message" id="emailSuccess">Format d'email valide</div>
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                  <label for="telephone" class="form-label required-label">Téléphone</label>
+                  <input type="tel" class="form-control" id="telephone" placeholder="saisir le numéro du telephone">
+                  <div class="error-message" id="telephoneError">Veuillez entrer un numéro de téléphone valide (10 chiffres)</div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Section 2: Détails de la réservation -->
+            <div class="form-section">
+              <h3 class="form-section-title">
+                <i class="fas fa-calendar-alt"></i>
+                Détails de la réservation
+              </h3>
+              
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="date" class="form-label required-label">Date</label>
+                  <input type="date" class="form-control" id="date" min="">
+                  <div class="error-message" id="dateError">Veuillez sélectionner une date valide (à partir d'aujourd'hui)</div>
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                  <label for="heure" class="form-label required-label">Heure</label>
+                  <select class="form-select" id="heure">
+                    <option value="" selected disabled>Sélectionnez une heure</option>
+                    <option value="08:00">08:00 - Petit-déjeuner</option>
+                    <option value="09:00">09:00 - Petit-déjeuner</option>
+                    <option value="10:00">10:00 - Brunch</option>
+                    <option value="11:00">11:00 - Brunch</option>
+                    <option value="12:00">12:00 - Déjeuner</option>
+                    <option value="13:00">13:00 - Déjeuner</option>
+                    <option value="14:00">14:00 - Déjeuner</option>
+                    <option value="15:00">15:00 - Goûter</option>
+                    <option value="16:00">16:00 - Goûter</option>
+                    <option value="17:00">17:00 - Apéro</option>
+                    <option value="18:00">18:00 - Apéro</option>
+                    <option value="19:00">19:00 - Dîner léger</option>
+                  </select>
+                  <div class="error-message" id="heureError">Veuillez sélectionner une heure</div>
+                </div>
+              </div>
+              
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="personnes" class="form-label required-label">Nombre de personnes</label>
+                  <select class="form-select" id="personnes">
+                    <option value="" selected disabled>Sélectionnez</option>
+                    <option value="1">1 personne</option>
+                    <option value="2">2 personnes</option>
+                    <option value="3">3 personnes</option>
+                    <option value="4">4 personnes</option>
+                    <option value="5">5 personnes</option>
+                    <option value="6">6 personnes</option>
+                    <option value="7">7 personnes</option>
+                    <option value="8">8 personnes</option>
+                    <option value="9">9 personnes ou plus</option>
+                  </select>
+                  <div class="error-message" id="personnesError">Veuillez sélectionner le nombre de personnes</div>
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                  <label for="zone" class="form-label">Préférence de table</label>
+                  <select class="form-select" id="zone">
+                    <option value="" selected>Aucune préférence</option>
+                    <option value="interieur">Intérieur - Au calme</option>
+                    <option value="terrasse">Terrasse - Vue sur rue</option>
+                    <option value="fumoir">Espace fumeur</option>
+                    <option value="fenetre">Près de la fenêtre</option>
+                    <option value="salon">Espace salon (canapés)</option>
+                  </select>
+                  <div class="form-note">Nous ferons de notre mieux pour satisfaire votre préférence</div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Section 3: Demandes spéciales -->
+            <div class="form-section">
+              <h3 class="form-section-title">
+                <i class="fas fa-star"></i>
+                Demandes spéciales
+              </h3>
+              
+              <div class="mb-3">
+                <label for="occasion" class="form-label">Occasion spéciale (optionnel)</label>
+                <select class="form-select" id="occasion">
+                  <option value="" selected>Aucune occasion particulière</option>
+                  <option value="anniversaire">Anniversaire</option>
+                  <option value="rendezvous">Rendez-vous</option>
+                  <option value="travail">Réunion de travail</option>
+                  <option value="famille">Repas familial</option>
+                  <option value="fete">Célébration</option>
+                </select>
+              </div>
+              
+              <div class="mb-3">
+                <label for="message" class="form-label">Message ou demande particulière</label>
+                <textarea class="form-control" id="message" rows="4" placeholder="Allergies alimentaires, demande de décoration, autres informations importantes..."></textarea>
+                <div class="form-note">Merci de nous indiquer toute allergie ou restriction alimentaire</div>
+              </div>
+            </div>
+            
+            <!-- Section 4: CAPTCHA -->
+            <div class="form-section">
+              <h3 class="form-section-title">
+                <i class="fas fa-shield-alt"></i>
+                Vérification de sécurité
+              </h3>
+              
+              <div class="captcha-container">
+                <p class="mb-3">Pour éviter les réservations automatiques, veuillez recopier le code ci-dessous :</p>
+                
+                <div class="d-flex align-items-center mb-3">
+                  <div class="captcha-code flex-grow-1" id="captchaText">ABC123</div>
+                  <button type="button" id="refreshCaptcha" class="btn-refresh-captcha ms-3" title="Générer un nouveau code">
+                    <i class="fas fa-redo"></i>
+                  </button>
+                </div>
+                
+                <div class="mb-3">
+                  <label for="captchaInput" class="form-label required-label">Code de vérification</label>
+                  <input type="text" class="form-control" id="captchaInput" placeholder="Recopiez le code ci-dessus">
+                  <div class="error-message" id="captchaError">Le code de vérification est incorrect</div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Bouton de soumission -->
+            <div class="text-center mt-4">
+              <button type="submit" class="btn-reserver">
+                <i class="fas fa-paper-plane me-2"></i>Confirmer la réservation
+              </button>
+            </div>
+          </form>
+          
+          <!-- Message de confirmation (caché par défaut) -->
+          <div id="confirmationMessage" class="success-message text-center" style="display: none;">
+            <i class="fas fa-check-circle text-success"></i>
+            <h4 class="mb-3">Réservation confirmée !</h4>
+            <div id="confirmationDetails" class="mb-3"></div>
+            <p class="mb-0">Vous recevrez un email de confirmation dans quelques instants.</p>
+            <div class="mt-3">
+              <button id="newReservationBtn" class="btn btn-outline-success">
+                <i class="fas fa-plus me-2"></i>Faire une nouvelle réservation
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Informations de contact -->
+        <div class="row mt-5">
+          <div class="col-md-6 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h5 class="card-title" style="color: var(--cafe);">
+                  <i class="fas fa-phone-alt me-2"></i>Contact téléphonique
+                </h5>
+                <p class="card-text">Pour toute question ou modification de réservation :</p>
+                <p class="h4 mb-0">034 24 520 39</p>
+                <p class="small text-muted mt-2">Disponible du lundi au dimanche de 8h à 20h</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-6 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h5 class="card-title" style="color: var(--cafe);">
+                  <i class="fas fa-info-circle me-2"></i>Politique d'annulation
+                </h5>
+                <p class="card-text">Vous pouvez annuler ou modifier votre réservation gratuitement jusqu'à 2 heures avant l'heure prévue.</p>
+                <p class="small text-muted mb-0">En cas d'annulation tardive, merci de nous prévenir par téléphone.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center py-4 mt-5">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-4 text-md-start mb-3 mb-md-0">
+          <a class="logo footer-logo" href="index.html">Café Milay</a>
+        </div>
+        
+        <div class="col-md-4 mb-3 mb-md-0">
+          <div class="social-icons">
+            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-tripadvisor"></i></a>
+          </div>
+        </div>
+        
+        <div class="col-md-4 text-md-end">
+          <p class="mb-0 small">&copy; 2025 Café Milay - Tous droits réservés</p>
+          <p class="small mt-1">Fait avec amour et beaucoup (beaucoup) de café</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Scripts JavaScript personnalisés -->
+  <script src="js/validation.js"></script>
+  <script src="js/captcha.js"></script>
+  
+  <script>
+    // Initialisation après chargement de la page
+    document.addEventListener('DOMContentLoaded', function() {
+      // Initialiser le CAPTCHA
+      if (typeof initCaptcha === 'function') {
+        initCaptcha();
+      }
+      
+      // Définir la date minimale pour le champ date (aujourd'hui)
+      const today = new Date();
+      const formattedDate = today.toISOString().split('T')[0];
+      document.getElementById('date').min = formattedDate;
+      
+      // Définir une date par défaut (demain)
+      const tomorrow = new Date(today);
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const formattedTomorrow = tomorrow.toISOString().split('T')[0];
+      document.getElementById('date').value = formattedTomorrow;
+      
+      // Validation en temps réel de l'email
+      const emailInput = document.getElementById('email');
+      if (emailInput) {
+        emailInput.addEventListener('input', function() {
+          if (typeof validateEmail === 'function') {
+            const isValid = validateEmail(this.value);
+            const errorElement = document.getElementById('emailError');
+            const successElement = document.getElementById('emailSuccess');
+            
+            if (this.value.trim() === '') {
+              errorElement.style.display = 'none';
+              successElement.style.display = 'none';
+              this.classList.remove('is-invalid', 'is-valid');
+            } else if (isValid) {
+              errorElement.style.display = 'none';
+              successElement.style.display = 'block';
+              this.classList.remove('is-invalid');
+              this.classList.add('is-valid');
+            } else {
+              errorElement.style.display = 'block';
+              successElement.style.display = 'none';
+              this.classList.add('is-invalid');
+              this.classList.remove('is-valid');
+            }
+          }
+        });
+      }
+      
+      // Validation en temps réel pour les autres champs
+      const realTimeFields = ['nom', 'prenom', 'telephone', 'date', 'heure', 'personnes'];
+      
+      realTimeFields.forEach(fieldId => {
+        const field = document.getElementById(fieldId);
+        if (field) {
+          field.addEventListener('blur', function() {
+            validateField(fieldId, this.value);
+          });
+          
+          // Pour les sélecteurs, validation au changement
+          if (field.tagName === 'SELECT') {
+            field.addEventListener('change', function() {
+              validateField(fieldId, this.value);
+            });
+          }
+        }
+      });
+      
+      // Fonction de validation par champ
+      function validateField(fieldId, value) {
+        let isValid = false;
+        let errorMessage = '';
+        
+        switch(fieldId) {
+          case 'nom':
+          case 'prenom':
+            isValid = value.trim().length >= 2;
+            errorMessage = `Veuillez entrer un ${fieldId === 'nom' ? 'nom' : 'prénom'} valide (minimum 2 caractères)`;
+            break;
+            
+          case 'telephone':
+            if (typeof validatePhone === 'function') {
+              isValid = validatePhone(value);
+            } else {
+              // Validation basique
+              const digits = value.replace(/\D/g, '');
+              isValid = digits.length === 10;
+            }
+            errorMessage = 'Veuillez entrer un numéro de téléphone valide (10 chiffres)';
+            break;
+            
+          case 'date':
+            if (typeof validateDate === 'function') {
+              isValid = validateDate(value);
+            } else {
+              const selectedDate = new Date(value);
+              const today = new Date();
+              today.setHours(0, 0, 0, 0);
+              isValid = selectedDate >= today;
+            }
+            errorMessage = 'Veuillez sélectionner une date valide (à partir d\'aujourd\'hui)';
+            break;
+            
+          case 'heure':
+            isValid = value !== '';
+            errorMessage = 'Veuillez sélectionner une heure';
+            break;
+            
+          case 'personnes':
+            isValid = value !== '';
+            errorMessage = 'Veuillez sélectionner le nombre de personnes';
+            break;
+        }
+        
+        const errorElement = document.getElementById(`${fieldId}Error`);
+        const fieldElement = document.getElementById(fieldId);
+        
+        if (value.trim() === '' && fieldId !== 'date') {
+          // Si le champ est vide, ne pas montrer d'erreur mais retirer la validation
+          if (errorElement) errorElement.style.display = 'none';
+          if (fieldElement) {
+            fieldElement.classList.remove('is-invalid', 'is-valid');
+          }
+        } else if (isValid) {
+          if (errorElement) errorElement.style.display = 'none';
+          if (fieldElement) {
+            fieldElement.classList.remove('is-invalid');
+            fieldElement.classList.add('is-valid');
+          }
+        } else {
+          if (errorElement) {
+            errorElement.textContent = errorMessage;
+            errorElement.style.display = 'block';
+          }
+          if (fieldElement) {
+            fieldElement.classList.add('is-invalid');
+            fieldElement.classList.remove('is-valid');
+          }
+        }
+      }
+      
+      // Gestionnaire pour le bouton "Nouvelle réservation"
+      const newReservationBtn = document.getElementById('newReservationBtn');
+      if (newReservationBtn) {
+        newReservationBtn.addEventListener('click', function() {
+          // Réinitialiser le formulaire
+          document.getElementById('reservationForm').reset();
+          
+          // Cacher le message de confirmation
+          document.getElementById('confirmationMessage').style.display = 'none';
+          
+          // Réinitialiser les classes de validation
+          const formControls = document.querySelectorAll('.form-control, .form-select');
+          formControls.forEach(control => {
+            control.classList.remove('is-valid', 'is-invalid');
+          });
+          
+          // Réinitialiser les messages d'erreur
+          const errorMessages = document.querySelectorAll('.error-message');
+          errorMessages.forEach(msg => {
+            msg.style.display = 'none';
+          });
+          
+          // Réinitialiser le CAPTCHA
+          if (typeof generateCaptcha === 'function') {
+            generateCaptcha();
+          }
+          
+          // Remettre la date par défaut (demain)
+          document.getElementById('date').value = formattedTomorrow;
+          
+          // Faire défiler vers le haut du formulaire
+          document.querySelector('.form-container').scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+      
+      // Ajout de l'événement submit pour le formulaire
+      const form = document.getElementById('reservationForm');
+      if (form) {
+        form.addEventListener('submit', function(event) {
+          event.preventDefault();
+          
+          // Valider le formulaire
+          if (typeof validateForm === 'function') {
+            const isValid = validateForm();
+            
+            if (isValid) {
+              // Récupérer les valeurs
+              const nom = document.getElementById('nom').value.trim();
+              const prenom = document.getElementById('prenom').value.trim();
+              const email = document.getElementById('email').value.trim();
+              const telephone = document.getElementById('telephone').value.trim();
+              const date = document.getElementById('date').value;
+              const heure = document.getElementById('heure').value;
+              const personnes = document.getElementById('personnes').value;
+              const zone = document.getElementById('zone').value;
+              const occasion = document.getElementById('occasion').value;
+              
+              // Formater la date
+              const dateObj = new Date(date);
+              const formattedDateStr = dateObj.toLocaleDateString('fr-FR', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+              });
+              
+              // Afficher le message de confirmation
+              const confirmationDetails = document.getElementById('confirmationDetails');
+              confirmationDetails.innerHTML = `
+                <p>Merci <strong>${prenom} ${nom}</strong> !</p>
+                <p>Votre réservation pour <strong>${personnes} personne(s)</strong> le <strong>${formattedDateStr}</strong> à <strong>${heure}</strong> a été confirmée.</p>
+                ${zone ? `<p>Préférence de table : <strong>${document.getElementById('zone').options[document.getElementById('zone').selectedIndex].text}</strong></p>` : ''}
+                ${occasion ? `<p>Occasion : <strong>${document.getElementById('occasion').options[document.getElementById('occasion').selectedIndex].text}</strong></p>` : ''}
+                <p>Un email de confirmation a été envoyé à <strong>${email}</strong>.</p>
+              `;
+              
+              const confirmationMessage = document.getElementById('confirmationMessage');
+              confirmationMessage.style.display = 'block';
+              
+              // Faire défiler jusqu'au message de confirmation
+              confirmationMessage.scrollIntoView({ behavior: 'smooth' });
+              
+              // Optionnel: Envoyer les données à un serveur ici
+              console.log('Réservation envoyée:', {
+                nom, prenom, email, telephone, date, heure, personnes, zone, occasion
+              });
+            }
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+:root {
+  --cafe: #6F4E37;
+  --creme: #F5E6D3;
+  --beige: #D4A574;
+  --blanc-cassee: #FFF8F0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--blanc-cassee);
+  color: #333;
+}
+
+.logo {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--cafe);
+}
+
+.navbar {
+  background-color: rgba(255, 255, 248, 240, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 15px rgba(111, 78, 55, 0.1);
+}
+
+.nav-link {
+  color: var(--cafe) !important;
+  font-weight: 500;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--beige) !important;
+}
+
+.carousel-item img {
+  height: 85vh;
+  object-fit: cover;
+  filter: brightness(70%);
+}
+
+
+
+.carousel-caption {
+  bottom: 25%;
+  text-align: center;
+}
+
+.carousel-caption h5 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 5rem;
+  color: var(--creme);
+  text-shadow: 3px 3px 10px rgba(0,0,0,0.7);
+}
+
+.carousel-caption p {
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--creme);
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+}
+
+.btn-cafe {
+  background-color: var(--cafe);
+  border: none;
+  padding: 12px 35px;
+  font-size: 1.2rem;
+  border-radius: 50px;
+  box-shadow: 0 5px 15px rgba(111,78,55,0.3);
+}
+
+.btn-cafe:hover {
+  background-color: var(--beige);
+  transform: translateY(-3px);
+}
+
+footer {
+  background-color: var(--cafe);
+  color: var(--creme);
+  padding: 3rem 0;
+  margin-top: 5rem;
+}
+.carousel-item img,
+.carousel-item video {
+  height: 85vh;
+  object-fit: cover;
+  filter: brightness(70%);
+}
+
+.schedule-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--cafe-clair);
+}
+.specialty-card {
+  background: white;
+  border-radius: 15px;
+  transition: transform 0.3s ease;
+  height: 100%;
+}
+.py-5 {
+  padding-top: 3rem !important;
+  padding-bottom: 3rem !important;
+}
+.schedule-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--cafe-clair);
+}

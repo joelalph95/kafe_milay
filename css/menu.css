@@ -1,0 +1,56 @@
+:root {
+  --cafe: #6F4E37;
+  --creme: #F5E6D3;
+  --beige: #D4A574;
+  --blanc-cassee: #FFF8F0;
+}
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--blanc-cassee);
+  color: #333;
+}
+.logo {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--cafe);
+}
+.navbar {
+  background-color: rgba(255, 248, 240, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 15px rgba(111, 78, 55, 0.1);
+}
+.nav-link {
+  color: var(--cafe) !important;
+  font-weight: 500;
+}
+.nav-link:hover, .nav-link.active {
+  color: var(--beige) !important;
+}
+.menu-section {
+  background: white;
+  border-radius: 20px;
+  padding: 2.5rem;
+  margin: 2rem 0;
+  box-shadow: 0 10px 30px rgba(111, 78, 55, 0.1);
+}
+.menu-card img {
+  height: 180px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+.price {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--cafe);
+}
+.card-title {
+  font-family: 600 1.3rem 'Poppins', sans-serif;
+  color: var(--cafe);
+}
+footer {
+  background-color: var(--cafe);
+  color: var(--creme);
+  padding: 3rem 0;
+  margin-top: 5rem;
+}

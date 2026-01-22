@@ -1,0 +1,117 @@
+:root {
+    --cafe: #6F4E37;
+    --creme: #F5E6D3;
+    --beige: #D4A574;
+    --blanc-cassee: #FFF8F0;
+  }
+  
+  body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--blanc-cassee);
+    color: #333;
+    min-height: 100vh;
+  }
+  
+  .logo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--cafe);
+  }
+  
+  .navbar {
+    background-color: rgba(255, 248, 240, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 15px rgba(111, 78, 55, 0.1);
+  }
+  
+  .nav-link {
+    color: var(--cafe) !important;
+    font-weight: 500;
+  }
+  
+  .nav-link:hover, .nav-link.active {
+    color: var(--beige) !important;
+  }
+  
+  .card-jeu {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(111, 78, 55, 0.15);
+    padding: 2.5rem;
+    margin: 2rem auto;
+    max-width: 800px;
+  }
+  
+  .nombre-plaque {
+    display: inline-block;
+    background: var(--beige);
+    color: white;
+    font-weight: bold;
+    font-size: 1.8rem;
+    width: 70px;
+    height: 70px;
+    line-height: 70px;
+    border-radius: 15px;
+    margin: 8px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  
+  .cible {
+    font-size: 4rem;
+    font-weight: bold;
+    color: var(--cafe);
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+  }
+  
+  .btn-cafe {
+    background-color: var(--cafe);
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    border-radius: 50px;
+  }
+  
+  .btn-cafe:hover {
+    background-color: var(--beige);
+  }
+  
+  footer {
+    background-color: var(--cafe);
+    color: var(--creme);
+    padding: 2rem 0;
+    margin-top: auto;
+  }
+  
+  #resultat {
+    min-height: 60px;
+    font-size: 1.8rem;
+    font-weight: 500;
+  }
+  
+  .bravo {
+    color: #28a745;
+    animation: bounce 0.6s;
+  }
+  
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+  /* Styles pour le conteneur principal */
+.my-container {
+  width: 80%;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Styles pour les boutons */
+.my-button {
+  background-color: #007bff;
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
